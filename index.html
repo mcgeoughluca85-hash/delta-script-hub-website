@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090c">
+<meta name="description" content="Delta Script Hub — a curated library of Roblox Studio Lua examples and learning resources.">
+<title>Delta Script Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:#141116;--panel2:#211017;--red:#ff2948;--red2:#a50f2b;--text:#f7f1f3;--muted:#b8a9ae;--line:#38232b;--green:#76e0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#35101d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 28px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#511020,#19090f);border:1px solid #8d2036;display:grid;place-items:center;color:var(--red);font-size:23px;font-weight:900;box-shadow:0 0 28px #ff29481b}
+.brand strong{display:block;letter-spacing:.12em;font-size:13px;color:var(--red)}.brand h1{margin:0;font-size:22px;letter-spacing:.04em}
+.pill{border:1px solid #5b2734;border-radius:999px;padding:7px 12px;color:#ff8a9a;font-size:11px;font-weight:800;letter-spacing:.12em}
+.hero{border:1px solid #692137;background:linear-gradient(120deg,#210c14,#120e13 65%,#1c0c13);border-radius:22px;padding:30px;display:grid;grid-template-columns:1.5fr .8fr;gap:20px;box-shadow:0 18px 60px #0008}
+.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.2em}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:12px 0}.hero p{color:var(--muted);max-width:620px;margin:0 0 20px}
+.hero-stat{align-self:center;background:#0c0a0eaa;border:1px solid #4a202c;border-radius:17px;padding:20px}.statnum{font-size:36px;font-weight:900;color:var(--red)}.statlabel{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.searchrow{display:flex;gap:10px;margin:24px 0 14px}.searchbox{flex:1;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:0 15px}.searchbox input{width:100%;padding:14px 0;background:none;border:0;outline:0;color:var(--text)}
+.btn{border:1px solid #7c2038;background:linear-gradient(135deg,#a90f31,#ef2446);color:white;border-radius:12px;padding:11px 16px;font-weight:800}.btn.secondary{background:#1b151a;border-color:var(--line);color:#f4dfe4}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0;flex-wrap:wrap}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#151116;color:var(--muted);padding:8px 13px;border-radius:999px;font-size:12px}.chip.active{background:#641429;border-color:#d02a4a;color:white}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.section-title h3{font-size:13px;letter-spacing:.14em;margin:0}.muted{color:var(--muted)}.count{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:linear-gradient(160deg,#19141a,#100e12);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:190px;display:flex;flex-direction:column;transition:.18s}.card:hover{transform:translateY(-2px);border-color:#8e2940;box-shadow:0 12px 30px #0005}.cardtop{display:flex;justify-content:space-between;gap:10px}.tag{font-size:10px;color:#ff9aaa;background:#3a111d;border:1px solid #632033;padding:4px 8px;border-radius:999px;white-space:nowrap}.star{border:0;background:none;color:#84747a;font-size:20px;padding:0 3px}.star.on{color:var(--red)}.card h4{margin:14px 0 5px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px}.cardbottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px}.source{font-size:10px;color:#98878d}.open{background:#281018;border:1px solid #632033;color:#ff8294;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:800}
+.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:45px;padding:22px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{border:1px solid #63411f;background:#20180e;color:#e8c99c;padding:12px 15px;border-radius:12px;font-size:11px;margin-top:18px}
+dialog{width:min(820px,calc(100% - 24px));max-height:88vh;border:1px solid #8d2941;border-radius:18px;background:#100e12;color:var(--text);padding:0;box-shadow:0 30px 100px #000c}
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalbody{padding:20px}.code{white-space:pre;overflow:auto;background:#08090c;border:1px solid #30212a;border-radius:12px;padding:17px;color:#e9dce0;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:48vh}.modalactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.close{background:none;border:0;color:var(--muted);font-size:22px}
+dialog h3{margin:0}.field{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#09090c;color:var(--text);margin:8px 0 12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-stat{display:flex;align-items:center;gap:15px}.statnum{font-size:29px}}
+@media(max-width:540px){.wrap{padding:16px}.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.hero{padding:22px}.brand h1{font-size:18px}.pill{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">Δ</div><div><strong>DELTA</strong><h1>SCRIPT HUB</h1></div></div>
+  <span class="pill">ROBLOX STUDIO LIBRARY</span>
+</header>
+
+<section class="hero">
+  <div><div class="eyebrow">BUILD · LEARN · CREATE</div><h2>Your Roblox Lua<br>toolbox.</h2>
+  <p>Browse practical Lua examples for your own Roblox Studio experiences. Search, save favourites and copy code snippets to learn and build faster.</p>
+  <button class="btn" onclick="document.querySelector('#search').focus()">Explore library&nbsp; ↓</button>
+  </div>
+  <div class="hero-stat"><div><div class="statnum" id="scriptCount">06</div><div class="statlabel">STARTER EXAMPLES</div></div><div><div class="statnum">Lua</div><div class="statlabel">SCRIPT LANGUAGE</div></div></div>
+</section>
+
+<div class="searchrow">
+  <label class="searchbox">⌕ <input id="search" type="search" placeholder="Search scripts, categories or keywords..." autocomplete="off"></label>
+  <button class="btn secondary" id="favsBtn">♡ Favourites</button>
+</div>
+<div class="toolbar"><div class="chips" id="chips"></div><span class="count" id="resultCount"></span></div>
+
+<div class="section-title"><h3 id="listHeading">SCRIPT LIBRARY</h3><span class="count">CURATED EXAMPLES</span></div>
+<div class="grid" id="scriptGrid"></div>
+<div class="notice"><b>Safety note:</b> These examples are intended for Roblox Studio projects you create or are authorized to edit. This website does not inject code into Roblox, bypass platform protections or provide executor exploits. Review community code before using it.</div>
+
+<footer><span>© <span id="year"></span> DELTA SCRIPT HUB · COMMUNITY LEARNING LIBRARY</span><span>Black / Neon Red interface · Version 1.0</span></footer>
+</div>
+
+<dialog id="viewer">
+  <div class="modalhead"><div><div class="eyebrow">LUA CODE VIEWER</div><h3 id="modalTitle">Script</h3></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div class="modalbody"><p class="muted" id="modalDesc"></p><pre class="code"><code id="modalCode"></code></pre><div class="modalactions"><button class="btn" id="copyBtn">Copy code</button><button class="btn secondary" id="modalFav">♡ Save favourite</button></div></div>
+</dialog>
+
+<dialog id="community">
+  <div class="modalhead"><div><div class="eyebrow">COMMUNITY CATALOGUE</div><h3>Add a trusted source</h3></div><button class="close" id="closeCommunity">×</button></div>
+  <div class="modalbody"><p class="muted">Load a JSON catalogue from an HTTPS endpoint you trust. The server must allow browser CORS requests. Imported code is displayed only; review it before use.</p>
+  <label class="muted" for="catalogueUrl">Catalogue HTTPS URL</label><input class="field" id="catalogueUrl" placeholder="https://example.com/scripts.json">
+  <button class="btn" id="loadCommunity">Load catalogue</button><p class="muted" id="communityStatus" role="status"></p>
+  <p class="muted" style="font-size:11px">Expected format: an array of objects with id, title, category, description and code fields.</p></div>
+</dialog>
+
+<script>
+const examples = [
+{id:"leaderstats",title:"Leaderstats starter",category:"Roblox Studio",description:"Creates a Coins value for each player. Place this Script in ServerScriptService.",code:`-- ServerScriptService/Leaderstats.server.lua
+game.Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+end)`},
+{id:"touch-part",title:"Touch part example",category:"Gameplay",description:"Changes a part's colour when a player touches it.",code:`-- Place this Script inside a Part in Workspace
+local part = script.Parent
+
+part.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+    if humanoid then
+        part.BrickColor = BrickColor.Random()
+    end
+end)`},
+{id:"screen-gui",title:"ScreenGui button",category:"User interface",description:"Creates a simple interface button. Use as a LocalScript in StarterPlayerScripts.",code:`local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "WelcomeGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.fromOffset(220, 56)
+button.Position = UDim2.new(0.5, -110, 0.5, -28)
+button.Text = "Hello, Roblox!"
+button.Parent = gui
+
+button.Activated:Connect(function()
+    button.Text = "Have fun building!"
+end)`},
+{id:"round-timer",title:"Round timer utility",category:"Gameplay",description:"A simple countdown loop for a round-based experience.",code:`local ROUND_SECONDS = 60
+
+for remaining = ROUND_SECONDS, 0, -1 do
+    print(("Round ends in %d seconds"):format(remaining))
+    task.wait(1)
+end
+
+print("Round complete!")`},
+{id:"server-validation",title:"Server input validation",category:"Security",description:"A server-side pattern for validating client requests before changing game state.",code:`local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local request = ReplicatedStorage:WaitForChild("RequestPurchase")
+
+request.OnServerEvent:Connect(function(player, itemId)
+    if typeof(itemId) ~= "string" then return end
+    if #itemId > 40 then return end
+
+    -- Look up itemId in a server-owned catalogue.
+    -- Check balance and permissions on the server.
+    print("Validated request from", player.Name)
+end)`},
+{id:"profile-template",title:"Player profile template",category:"Data",description:"A basic profile structure. Add DataStore persistence and error handling before production.",premium:true,code:`local function newProfile()
+    return {
+        Coins = 0,
+        Level = 1,
+        Inventory = {}
+    }
+end
+
+game.Players.PlayerAdded:Connect(function(player)
+    local profile = newProfile()
+    print(("Loaded starter profile for %s"):format(player.Name))
+end)`}
+];
+let scripts=[...examples],activeCategory="All",showFavs=false,current=null;
+let favs=new Set(JSON.parse(localStorage.getItem("dsh-favourites")||"[]"));
+const categories=["All","Roblox Studio","Gameplay","User interface","Security","Data"];
+const $=s=>document.querySelector(s);
+function saveFavs(){localStorage.setItem("dsh-favourites",JSON.stringify([...favs]));}
+function renderChips(){
+  $("#chips").innerHTML=categories.map(c=>`<button class="chip ${activeCategory===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderChips();render();});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const q=$("#search").value.trim().toLowerCase();
+ const list=scripts.filter(x=>(activeCategory==="All"||x.category===activeCategory)&&(!showFavs||favs.has(x.id))&&[x.title,x.description,x.category].some(v=>v.toLowerCase().includes(q)));
+ $("#listHeading").textContent=showFavs?"YOUR FAVOURITES":"SCRIPT LIBRARY";
+ $("#resultCount").textContent=`${list.length} RESULT${list.length===1?"":"S"}`;
+ $("#scriptCount").textContent=String(scripts.length).padStart(2,"0");
+ $("#scriptGrid").innerHTML=list.length?list.map(x=>`<article class="card">
+  <div class="cardtop"><span class="tag">${esc(x.category)}</span><button class="star ${favs.has(x.id)?"on":""}" data-fav="${esc(x.id)}" aria-label="Toggle favourite">${favs.has(x.id)?"♥":"♡"}</button></div>
+  <h4>${esc(x.title)} ${x.premium?'<span class="tag">PREMIUM</span>':""}</h4><p>${esc(x.description)}</p>
+  <div class="cardbottom"><span class="source">${esc(x.source||"BUILT-IN")} · LUA</span><button class="open" data-open="${esc(x.id)}">VIEW CODE →</button></div>
+ </article>`).join(""):'<div class="empty" style="grid-column:1/-1">No matching scripts. Try a different search or category.</div>';
+ $("#scriptGrid").querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();render();});
+ $("#scriptGrid").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openScript(b.dataset.open));
+}
+function openScript(id){
+ current=scripts.find(x=>x.id===id);if(!current)return;
+ $("#modalTitle").textContent=current.title;$("#modalDesc").textContent=current.description;$("#modalCode").textContent=current.code;
+ $("#modalFav").textContent=favs.has(id)?"♥ Saved":"♡ Save favourite";
+ $("#viewer").showModal();
+}
+$("#search").addEventListener("input",render);
+$("#favsBtn").onclick=()=>{showFavs=!showFavs;$("#favsBtn").textContent=showFavs?"Show all scripts":"♡ Favourites";render();};
+$("#closeModal").onclick=()=>$("#viewer").close();
+$("#modalFav").onclick=()=>{if(!current)return;favs.has(current.id)?favs.delete(current.id):favs.add(current.id);saveFavs();$("#modalFav").textContent=favs.has(current.id)?"♥ Saved":"♡ Save favourite";render();};
+$("#copyBtn").onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(current.code);$("#copyBtn").textContent="Copied ✓";setTimeout(()=>$("#copyBtn").textContent="Copy code",1600);}catch(e){const t=document.createElement("textarea");t.value=current.code;document.body.append(t);t.select();document.execCommand("copy");t.remove();$("#copyBtn").textContent="Copied ✓";}};
+$("#community").addEventListener("close",()=>{});
+document.querySelectorAll("#closeCommunity").forEach(b=>b.onclick=()=>$("#community").close());
+const sourceBtn=document.createElement("button");sourceBtn.className="btn ghost";sourceBtn.textContent="Community source";sourceBtn.style.cssText="position:fixed;right:18px;bottom:18px;z-index:3;box-shadow:0 8px 30px #0009";sourceBtn.onclick=()=>$("#community").showModal();document.body.append(sourceBtn);
+$("#loadCommunity").onclick=async()=>{
+ const url=$("#catalogueUrl").value.trim(),out=$("#communityStatus");if(!url.startsWith("https://")){out.textContent="Please enter an HTTPS URL.";return;}
+ out.textContent="Loading catalogue…";
+ try{
+  const res=await fetch(url);if(!res.ok)throw Error(`HTTP ${res.status}`);
+  const data=await res.json();if(!Array.isArray(data))throw Error("Expected a JSON array.");
+  const imported=data.slice(0,100).filter(x=>x&&x.id&&x.title&&typeof x.code==="string"&&x.code.length<=50000).map(x=>({id:"community-"+String(x.id),title:String(x.title).slice(0,80),category:String(x.category||"Community").slice(0,40),description:String(x.description||"Community-submitted Roblox Studio example").slice(0,300),code:x.code,source:"COMMUNITY",premium:!!x.premium}));
+  const ids=new Set(scripts.map(x=>x.id));scripts=[...scripts,...imported.filter(x=>!ids.has(x.id))];out.textContent=`Imported ${imported.length} entries. Review code before use.`;render();
+ }catch(e){out.textContent="Could not load source: "+e.message+" (The server must allow CORS.)";}
+};
+$("#year").textContent=new Date().getFullYear();
+renderChips();render();
+</script>
+</body></html>
